@@ -1,26 +1,143 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  body {
+    @apply bg-black text-white font-sans;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .neon-glow {
+    @apply text-neonOrange;
+    text-shadow: 0 0 5px rgba(255, 87, 34, 0.4),
+                 0 0 10px rgba(255, 87, 34, 0.2);
+  }
+
+  .neon-border {
+    @apply border-neonOrange;
+    box-shadow: 0 0 5px rgba(255, 87, 34, 0.3),
+                inset 0 0 5px rgba(255, 87, 34, 0.1);
+  }
+
+  .btn-primary {
+    @apply bg-neonOrange text-black font-bold py-3 px-8 rounded-full transition-all duration-300;
+    @apply hover:bg-neonOrangeHover hover:shadow-[0_0_15px_rgba(255,87,34,0.5)];
+    @apply focus:outline-none focus:ring-2 focus:ring-neonOrange focus:ring-offset-2 focus:ring-offset-black;
+  }
+
+  .card-dark {
+    @apply bg-black border border-gray-900 rounded-lg p-6 transition-all duration-300;
+    @apply hover:border-neonOrange hover:shadow-[0_0_10px_rgba(255,87,34,0.2)];
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-neonOrange/20 text-neonOrange border border-neonOrange/30;
+  }
+
+  .badge-secondary {
+    @apply bg-black text-gray-300 border border-gray-900;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 text-sm bg-black border border-gray-900 rounded-md;
+    @apply focus:border-neonOrange focus:outline-none focus:ring-1 focus:ring-neonOrange;
+    @apply placeholder:text-gray-500;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500;
+  }
+
+  .accordion-content {
+    @apply overflow-hidden transition-all duration-300;
+  }
+
+  .accordion-trigger {
+    @apply w-full flex items-center justify-between py-4 text-left;
+    @apply hover:text-neonOrange transition-colors duration-200;
+  }
+
+  .tabs-trigger {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium;
+    @apply border-b-2 border-transparent hover:border-neonOrange/50;
+    @apply transition-all duration-200;
+  }
+
+  .tabs-trigger-active {
+    @apply border-neonOrange text-neonOrange;
+  }
+
+  .progress {
+    @apply w-full bg-gray-800 rounded-full h-2;
+  }
+
+  .progress-bar {
+    @apply bg-neonOrange h-2 rounded-full transition-all duration-500;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-neonOrange to-orange-400 bg-clip-text text-transparent;
+  }
+
+  .glass-effect {
+    @apply bg-black/50 backdrop-blur-md border border-white/10;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255, 87, 34, 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:transform hover:-translate-y-2;
+  }
+
+  .service-comparison {
+    @apply border-l-4 border-neonOrange pl-4 bg-gradient-to-r from-transparent to-black/20;
+  }
+
+  .urgency-badge {
+    @apply animate-pulse bg-red-500 text-white text-xs px-2 py-1 rounded-full;
+  }
+
+  .guarantee-badge {
+    @apply bg-gradient-to-r from-green-500/20 to-emerald-500/20 text-green-400 border border-green-500/30;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 87, 34, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(255, 87, 34, 0.8); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
 }
